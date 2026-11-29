@@ -69,7 +69,7 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(find(evaluate(o,CATALOG),"SCHEMA-01")["status"],"not_applicable")
 
     def test_invalid_input(self):
-        for k,v in [("schema_version",True),("status",True),("observed_at","2026-02-30T00:00:00Z"),("page_url","https://user:pass@example.com/"),("headers",{"authorization":"fake"}),("unknown",1),("restaurant_facts",{})]:
+        for k,v in [("schema_version",True),("status",True),("observed_at","2026-02-30T00:00:00Z"),("page_url","https://user:pass@example.com/"),("headers",{"authorization":"fake"}),("unknown",1),("restaurant_facts",{"unknown":1})]:
             o=sample()
             o[k]=v
             with self.subTest(k=k),self.assertRaises(InvalidInput):

@@ -55,5 +55,78 @@
       "https://www.rfc-editor.org/rfc/rfc8259"
     ],
     "source_reviewed_at": "2026-11-30"
+  },
+  "REST-01": {
+    "rule_version": "1.0.0",
+    "basis": "project",
+    "source_urls": [
+      "https://schema.org/Restaurant"
+    ],
+    "source_reviewed_at": "2026-11-30"
+  },
+  "REST-02": {
+    "rule_version": "1.0.0",
+    "basis": "project",
+    "source_urls": [
+      "https://schema.org/Restaurant"
+    ],
+    "source_reviewed_at": "2026-11-30"
+  },
+  "REST-03": {
+    "rule_version": "1.0.0",
+    "basis": "project",
+    "source_urls": [
+      "https://schema.org/OpeningHoursSpecification"
+    ],
+    "source_reviewed_at": "2026-11-30"
+  },
+  "REST-04": {
+    "rule_version": "1.0.0",
+    "basis": "project",
+    "source_urls": [
+      "https://schema.org/Restaurant"
+    ],
+    "source_reviewed_at": "2026-11-30"
+  },
+  "REST-05": {
+    "rule_version": "1.0.0",
+    "basis": "project",
+    "source_urls": [
+      "https://schema.org/Restaurant"
+    ],
+    "source_reviewed_at": "2026-11-30"
+  },
+  "REST-06": {
+    "rule_version": "1.0.0",
+    "basis": "project",
+    "source_urls": [
+      "https://schema.org/acceptsReservations"
+    ],
+    "source_reviewed_at": "2026-11-30"
+  },
+  "REST-07": {
+    "rule_version": "1.0.0",
+    "basis": "project",
+    "source_urls": [
+      "https://schema.org/Offer"
+    ],
+    "source_reviewed_at": "2026-11-30"
+  },
+  "REST-08": {
+    "rule_version": "1.0.0",
+    "basis": "project",
+    "source_urls": [
+      "https://schema.org/acceptsReservations"
+    ],
+    "source_reviewed_at": "2026-11-30"
+  },
+  "SCHEMA-03": {
+    "rule_version": "1.0.0",
+    "basis": "provider",
+    "source_urls": [
+      "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+      "https://schema.org/Offer"
+    ],
+    "source_reviewed_at": "2026-11-30"
   }
 }

@@ -1,5 +1,7 @@
 # オフラインMVP仕様（v0.1 / Issue #3）
 
+本書はv0.1の基本契約を記録する。v0.2は同じ入力・出力スキーマ版を維持し、restaurant_factsとルールセットを拡張する。詳細はrestaurant-profile.mdを参照。
+
 ## 目的・範囲
 Issue #2 のレビューと AGENTS.md・SECURITY.md を前提とする。利用者が安全に取得・秘匿化した観測JSONを入力し、根拠付きの検証結果をローカルで得る。公開リポジトリには架空データだけを置く。ネットワーク収集・外部AI・本番連携・自動修正・総合点は実装しない。
 
@@ -25,7 +27,7 @@ Python 3.11以上の標準ライブラリのみ、CLIを採用。JSON、HTMLPars
 | robots | nullまたは {status: 100–599, body: 文字列またはnull}。page_urlと同一オリジンの観測だけを入力する |
 | crawler_policy | オブジェクト。googlebot, oai-searchbot, gptbot, claude-searchbot, claudebot の各キーに allow/deny。未指定は意図不明 |
 | expected_canonical | 絶対HTTP(S) URLまたはnull。運用者の明示的な正規URL意図 |
-| restaurant_facts | Issue #5で契約を追加するため予約済み。v0.1ではnullのみ |
+| restaurant_facts | v0.1ではnullのみ。v0.2での拡張は [レストラン監査プロファイル](restaurant-profile.md) を参照 |
 
 入力上限2 MiB（UTF-8バイト）、HTML 1 MiB、robots 128 KiB、URL 4096文字、ヘッダー値8192文字。JSONの過深ネストは異常入力として拒否。標準エラーは固定の日本語エラーコードのみ（入力値・パス・トレースを出さない）。入力は利用者自身が指定するローカルファイル。実データを公開CI・GitHubへ送らない。CLIは出力をファイル保存しない（利用者がローカルでリダイレクト）。結果の公開は禁止。
 

@@ -4,8 +4,9 @@ from urllib.parse import urlsplit, urljoin
 from .contract import BOTS, InvalidInput, strict_json, validate, valid_url
 from .html_observation import Page
 from .robots import allowed
+from .restaurant_profile import restaurant_findings, RULE_IDS as REST_RULE_IDS, RECOMMEND as REST_RECOMMEND
 
-RULE_IDS = {"HTTP-01", "IDX-01", "IDX-02", "ROB-01", "ROB-02", "HTML-01", "SCHEMA-01"}
+RULE_IDS = {"HTTP-01", "IDX-01", "IDX-02", "ROB-01", "ROB-02", "HTML-01", "SCHEMA-01"} | REST_RULE_IDS
 RECOMMEND = {
     "HTTP-01": "公開ページの応答状態とHTTPSを確認してください。",
     "IDX-01": "公開意図とインデックス制御の整合性を確認してください。",
@@ -14,6 +15,7 @@ RECOMMEND = {
     "ROB-02": "検索用と学習用の許可方針を個別に定義してください。",
     "HTML-01": "初期HTMLのタイトルと主見出しを確認してください。",
     "SCHEMA-01": "JSON-LDの構文を確認してください。",
+    **REST_RECOMMEND,
 }
 
 def indexability(page, headers):
@@ -134,4 +136,5 @@ def evaluate(observation, catalog):
             add("SCHEMA-01","pass","観測したJSON-LDブロックのJSON構文は有効です。",["/html"])
         except InvalidInput:
             add("SCHEMA-01","fail","不正なJSON構文または未対応のJSON表現があります。",["/html"])
-    return {"schema_version":1,"observed_at":o["observed_at"],"ruleset_version":"0.1.0","findings":findings}
+    restaurant_findings(o, add)
+    return {"schema_version":1,"observed_at":o["observed_at"],"ruleset_version":"0.2.0","findings":findings}

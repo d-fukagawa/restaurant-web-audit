@@ -99,7 +99,8 @@ def validate(obj):
         require(isinstance(p, dict) and p.keys() <= set(BOTS))
         require(all(isinstance(v, str) and v in {"allow", "deny"} for v in p.values()))
     require(obj.get("expected_canonical") is None or valid_url(obj["expected_canonical"]))
-    require(obj.get("restaurant_facts") is None)
+    from .restaurant_profile import validate_facts
+    validate_facts(obj.get("restaurant_facts"), require)
     return obj
 
 def load_bytes(data):
