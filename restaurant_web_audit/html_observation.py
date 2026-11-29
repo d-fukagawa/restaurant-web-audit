@@ -13,12 +13,22 @@ class Page(HTMLParser):
         self.capture = None
         self.text = []
         self.in_head = False
+        self.head_seen = False
+        self.inert = 0
+        self.incomplete = False
         self.feed(html)
         self.close()
+        self.incomplete = self.capture is not None or self.inert != 0
 
     def handle_starttag(self, tag, attrs):
+        if tag in {"template", "noscript"}:
+            self.inert += 1
+            return
+        if self.inert:
+            return
         a = dict(attrs)
         if tag == "head":
+            self.head_seen = True
             self.in_head = True
         elif tag == "base":
             self.base = True
@@ -33,10 +43,15 @@ class Page(HTMLParser):
             self.text = []
 
     def handle_data(self, data):
-        if self.capture:
+        if self.capture and not self.inert:
             self.text.append(data)
 
     def handle_endtag(self, tag):
+        if tag in {"template", "noscript"} and self.inert:
+            self.inert -= 1
+            return
+        if self.inert:
+            return
         if tag == "head":
             self.in_head = False
         if tag == self.capture:
