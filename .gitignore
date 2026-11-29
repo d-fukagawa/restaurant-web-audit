@@ -11,59 +11,77 @@ capybara-*.html
 rerun.txt
 pickle-email-*.html
 
-# Ignore all logfiles and tempfiles.
+# ログファイルと一時ファイルを除外する。
 /log/*
 /tmp/*
 !/log/.keep
 !/tmp/.keep
 
-# TODO Comment out this rule if you are OK with secrets being uploaded to the repo
+# シークレットはコミットしない。
 config/initializers/secret_token.rb
 config/master.key
 
-# Only include if you have production secrets in this file, which is no longer a Rails default
-# config/secrets.yml
+config/secrets.yml
+config/credentials/*.key
 
-# dotenv, dotenv-rails
-# TODO Comment out these rules if environment variables can be committed
+# dotenv、dotenv-rails の設定
 .env
 .env*.local
 
-## Environment normalization:
+## 環境の統一：
 /.bundle
 /vendor/bundle
 
-# these should all be checked in to normalize the environment:
+# 環境を統一するため、以下のファイルはコミットする：
 # Gemfile.lock, .ruby-version, .ruby-gemset
 
-# unless supporting rvm < 1.11.0 or doing something fancy, ignore this:
+# RVM 1.11.0未満への対応や特殊な用途がなければ除外する：
 .rvmrc
 
-# if using bower-rails ignore default bower_components path bower.json files
+# bower-rails使用時は既定のbower_componentsパスとbower.json関連ファイルを除外する。
 /vendor/assets/bower_components
 *.bowerrc
 bower.json
 
-# Ignore pow environment settings
+# Powの環境設定を除外する。
 .powenv
 
-# Ignore Byebug command history file.
+# Byebugのコマンド履歴を除外する。
 .byebug_history
 
-# Ignore node_modules
+# node_modulesを除外する。
 node_modules/
 
-# Ignore precompiled javascript packs
+# コンパイル済みJavaScriptパックを除外する。
 /public/packs
 /public/packs-test
 /public/assets
 
-# Ignore yarn files
+# Yarnの関連ファイルを除外する。
 /yarn-error.log
 yarn-debug.log*
 .yarn-integrity
 
-# Ignore uploaded files in development
+# 開発時のアップロードファイルを除外する。
 /storage/*
 !/storage/.keep
 /public/uploads
+
+# ローカルの監査入力・出力を除外する。ただし除外設定はセキュリティ境界ではない。
+.env.*
+*.local
+*.pem
+*.key
+*.p12
+*.har
+*.log
+/config/local/
+/observations/
+/reports/
+/artifacts/
+/audit-output/
+/playwright-report/
+/test-results/
+.auth/
+.venv/
+__pycache__/
