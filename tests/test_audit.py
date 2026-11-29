@@ -52,6 +52,13 @@ class AuditTests(unittest.TestCase):
         o["headers"]={"x-robots-tag":"googlebot: noindex"}
         self.assertEqual(find(evaluate(o,CATALOG),"IDX-01")["status"],"unknown")
 
+    def test_body_robots_and_inert_template(self):
+        o = sample()
+        o["html"] = '<html><head><title>架空</title></head><body><meta name="robots" content="noindex"><h1>架空</h1></body></html>'
+        self.assertEqual(find(evaluate(o,CATALOG),"IDX-01")["status"],"fail")
+        o["html"] = '<html><head><title>架空</title></head><body><template><h1>架空</h1></template></body></html>'
+        self.assertEqual(find(evaluate(o,CATALOG),"HTML-01")["status"],"fail")
+
     def test_malformed_jsonld(self):
         o=sample()
         o["html"]='<html><head><script type="application/ld+json">{bad}</script></head></html>'
