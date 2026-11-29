@@ -6,7 +6,7 @@
   "index_intent": "public",
   "status": 200,
   "headers": {},
-  "html": "<html lang=\"ja\"><head><title>架空コース</title></head><body><h1>架空コース</h1><p>８，０００円（税込・サービス料なし）／1名、2名から。提供期間の記載あり。</p></body></html>",
+  "html": "<html lang=\"ja\"><head><title>架空コース</title><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Offer\",\"name\":\"架空コース\",\"price\":\"8000\",\"priceCurrency\":\"JPY\",\"validFrom\":\"2026-11-01\",\"validThrough\":\"2026-12-31\"}</script></head><body><h1>架空コース</h1><p>８，０００円（税込・サービス料なし）／1名、2名から。2026年11月1日〜12月31日。</p></body></html>",
   "restaurant_facts": {
     "presence": {
       "menu": "present",
