@@ -17,15 +17,14 @@ pickle-email-*.html
 !/log/.keep
 !/tmp/.keep
 
-# TODO Comment out this rule if you are OK with secrets being uploaded to the repo
+# Never commit secrets.
 config/initializers/secret_token.rb
 config/master.key
 
-# Only include if you have production secrets in this file, which is no longer a Rails default
-# config/secrets.yml
+config/secrets.yml
+config/credentials/*.key
 
 # dotenv, dotenv-rails
-# TODO Comment out these rules if environment variables can be committed
 .env
 .env*.local
 
@@ -67,3 +66,22 @@ yarn-debug.log*
 /storage/*
 !/storage/.keep
 /public/uploads
+
+# Local audit inputs and outputs; ignore rules are not a security boundary
+.env.*
+*.local
+*.pem
+*.key
+*.p12
+*.har
+*.log
+/config/local/
+/observations/
+/reports/
+/artifacts/
+/audit-output/
+/playwright-report/
+/test-results/
+.auth/
+.venv/
+__pycache__/
