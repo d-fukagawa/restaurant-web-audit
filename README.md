@@ -30,6 +30,10 @@ HTTP状態・HTTPS、インデックス制御、canonical、robots.txtの明示�
 
 取得・秘匿化済みのHTMLとrobots.txtをローカルのメタデータJSONに組み込むCLIを提供します。利用方法・情報境界は[ローカルでの監査手順](docs/local-use.md)を参照してください。通信・秘匿化処理そのものは行いません。
 
+## 意味的評価（実験段階）
+
+[レストラン検索意図・情報品質評価Skill](skills/restaurant-semantic-audit/SKILL.md)を明示的に参照させ、許可されたAI環境で架空または明示的に許可された観測事実を評価できます。[利用・検証仕様](docs/semantic-audit.md)を参照してください。CLIの決定論的結果とは分離し、モデルの一貫性・実際のAI引用率は未検証です。
+
 ## 設計・運用
 - [MVP仕様](docs/mvp-contract.md)
 - [参考実装レビュー](docs/research/geo-seo-claude-review.md)
