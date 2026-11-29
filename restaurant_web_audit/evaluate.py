@@ -25,7 +25,7 @@ def indexability(page, headers):
         return {x.strip().lower() for x in v.split(",")}
     if any(tokens(v) & {"noindex", "none"} for v in values):
         return "fail", "汎用のインデックス拒否指示を観測しました。"
-    if page is None or headers is None or any(name != "robots" for name, _ in meta):
+    if page is None or headers is None or not page.head_seen or page.incomplete or any(name != "robots" for name, _ in meta):
         return "unknown", "観測が不足、またはボット固有の指示があります。"
     simple = {"", "all", "index", "follow", "nofollow", "noarchive", "nosnippet", "notranslate", "noimageindex"}
     if ":" in header or any(not tokens(v) <= simple for v in values):
@@ -33,7 +33,7 @@ def indexability(page, headers):
     return "pass", "観測した汎用指示にインデックス拒否はありません。"
 
 def canonical(page, headers, url, expected):
-    if page is None or headers is None or page.base:
+    if page is None or headers is None or page.base or not page.head_seen or page.incomplete:
         return "unknown", "観測不足、またはbase要素があり解決できません。"
     values = list(page.canonicals)
     link = headers.get("link", "")
@@ -101,8 +101,8 @@ def evaluate(observation, catalog):
         elif rule == "IDX-02":
             status,reason = canonical(page,headers,o["page_url"],o.get("expected_canonical"))
             add(rule,status,reason,evidence)
-        elif page is None:
-            add(rule,"unknown","初期HTMLの観測がありません。",evidence)
+        elif page is None or page.incomplete:
+            add(rule,"unknown","初期HTMLの観測が不足または不完全です。",evidence)
         else:
             ok = any(t.strip() for t in page.titles) and any(t.strip() for t in page.headings)
             add(rule,"pass" if ok else "fail","タイトルと主見出しを観測しました。" if ok else "非空のタイトルまたは主見出しが不足しています。",evidence)
@@ -123,6 +123,8 @@ def evaluate(observation, catalog):
 
     if page is None:
         add("SCHEMA-01","unknown","初期HTMLの観測がありません。",[])
+    elif page.incomplete:
+        add("SCHEMA-01","unknown","初期HTMLの解析が完結していません。",["/html"])
     elif not page.jsonld:
         add("SCHEMA-01","not_applicable","完結したJSON-LDブロックを観測していません。",["/html"])
     else:
