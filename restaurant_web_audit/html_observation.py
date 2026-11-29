@@ -18,7 +18,7 @@ class Page(HTMLParser):
         self.incomplete = False
         self.feed(html)
         self.close()
-        self.incomplete = self.capture is not None or self.inert != 0
+        self.incomplete = self.capture is not None or self.inert != 0 or self.in_head
 
     def handle_starttag(self, tag, attrs):
         if tag in {"template", "noscript"}:
@@ -32,7 +32,7 @@ class Page(HTMLParser):
             self.in_head = True
         elif tag == "base":
             self.base = True
-        elif tag == "meta" and self.in_head:
+        elif tag == "meta":
             name = (a.get("name") or "").lower()
             if name in {"robots", "googlebot", "oai-searchbot", "gptbot", "claude-searchbot", "claudebot"}:
                 self.robots.append((name, a.get("content") or ""))
