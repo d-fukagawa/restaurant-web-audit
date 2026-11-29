@@ -1,24 +1,24 @@
-# Project plan (draft for review)
+# 開発計画（レビュー用の草案）
 
-## Purpose
-Evaluate whether public restaurant discovery and reservation pages expose accurate, discoverable and understandable information. Technical SEO, semantic quality and observed AI visibility are distinct outcomes.
+## 目的
+公開されているレストラン検索・予約ページが、正確で発見しやすく理解可能な情報を提供しているか評価する。技術的SEO、意味的な情報品質、実際に観測したAI検索可視性は異なる評価結果として扱う。
 
-## Scope proposal
-- Generic: HTTP status, indexing directives, canonical, sitemap, static HTML, structured data.
-- Restaurant profile: name, location, opening hours, cuisine, menu/course and pricing information, reservation conditions, visible/structured data consistency.
-- Semantic evaluation: clarity and completeness against explicit search intents, with evidence and uncertainty.
-- External observation: actual search/citation results under recorded conditions, separately from heuristic scores.
+## 対象範囲案
+- 汎用：HTTP状態、インデックス制御、canonical、サイトマップ、静的HTML、構造化データ。
+- レストラン固有：名称、所在地、営業時間、料理ジャンル、メニュー・コース、価格情報、予約条件、表示情報と構造化データの整合性。
+- 意味的評価：明示された検索意図に対する明確性・充足度。根拠と不確実性を記録する。
+- 外部観測：記録された条件での実際の検索・引用結果。ヒューリスティックなスコアとは分離する。
 
-## Architecture proposal
-Observation input -> versioned rules/evaluators -> evidence-bearing findings -> report. Keep collection replaceable; first MVP consumes synthetic or explicitly supplied sanitized observations. No live crawler, external AI API, production integration or aggregate score in MVP. Prefer rule IDs, source URL/date, applicability, pass/fail/unknown/not-applicable and evidence references. Absence of evidence is not automatically a failure. Distinguish deterministic checks and judgment-based assessments.
+## アーキテクチャ案
+観測データ入力 → 版管理されたルール・評価器 → 根拠付きの評価結果 → レポート。収集機能を交換可能にし、初期MVPは架空データまたは明示的に提供された機微情報除去済みの観測データを入力とする。MVPでは実サイトのクローラー、外部AI API、本番連携、総合スコアを実装しない。ルールID、出典URL・確認日、適用条件、合格/不合格/不明/適用外、根拠への参照を優先する。根拠の欠如だけでは不合格としない。決定論的な検証と判断を伴う評価を区別する。
 
-## Milestones
-0. Review reference implementation and primary sources; record reuse/license decision and rule validity.
-1. Define MVP scope, observation/result contracts, threat model and acceptance criteria.
-2. Implement deterministic offline checks and fixture-based CI.
-3. Add restaurant-specific checks and Japanese-language fixtures.
-4. Design semantic evaluation skills and validate inter-run consistency.
-5. Consider controlled live collection and external search/citation observations only after security review.
+## マイルストーン
+0. 参考実装と一次情報の調査、再利用・ライセンス判断、評価基準の妥当性の記録。
+1. MVPの範囲、観測・評価結果の入出力契約、脅威モデル、完了条件の定義。
+2. 決定論的なオフライン検証と架空データによるCIの実装。
+3. レストラン固有の検証と日本語のテストデータ追加。
+4. 意味的評価Skillsの設計と実行間の一貫性検証。
+5. セキュリティレビューを経てから、制約付きの実サイト収集や外部検索・引用観測を検討。
 
-## Open decisions
-Language/runtime, distribution, license for original project code, rule format and exact MVP checks require review. No production target or private integration is assumed. Upstream reference: https://github.com/zubair-trabzada/geo-seo-claude (verify license and pinned revision before reuse). No upstream code is copied in this bootstrap.
+## 未決定事項
+言語・実行環境、配布方法、独自コードのライセンス、ルール形式、MVPの具体的な検証範囲はレビューを必要とする。本番の監査対象や非公開環境との連携は前提としない。参考実装： https://github.com/zubair-trabzada/geo-seo-claude （再利用前にライセンスと固定コミットを確認する）。初期整備では上流コードを転載しない。
