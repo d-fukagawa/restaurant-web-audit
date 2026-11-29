@@ -1,19 +1,19 @@
-# Security policy
+# セキュリティ方針
 
-This is a public audit toolkit, not a repository for operational findings.
+本プロジェクトは公開の監査ツールであり、実運用の監査結果を保管するリポジトリではない。
 
-## Reporting
-Report suspected vulnerabilities privately through GitHub private vulnerability reporting if enabled. Otherwise request a private contact channel without posting exploit details, credentials, target identifiers or sensitive data publicly.
+## 報告方法
+脆弱性が疑われる場合、GitHubの非公開脆弱性報告機能が有効であれば、その機能を利用して非公開で報告する。無効の場合は、攻撃手法の詳細、認証情報、対象を特定できる情報、機微なデータを公開せず、非公開の連絡手段を求める。
 
-## Data boundary
-Keep real targets, input configuration, credentials, observations and reports in the authorized user's environment. Do not commit them or upload them to public CI. Synthetic fixtures must not be derived from customer records. Public examples use reserved example domains. Deleting a Git commit is not a reliable way to retract disclosed information.
+## データの境界
+実際の監査対象、入力設定、認証情報、観測データ、レポートは、許可された利用者の環境内に保持する。コミットや公開CIへのアップロードは禁止する。架空のテストデータを顧客記録から生成してはならない。公開例には予約された例示用ドメインを使用する。Gitコミットを削除しても公開済み情報を確実に回収することはできない。
 
-## Design requirements (before enabling network collection)
-- Explicit authorization and bounded target scope; passive, read-only collection by default. No authentication or booking interaction in the MVP.
-- Validate URLs and all redirect hops; restrict schemes to HTTP(S), reject embedded credentials, and prevent access to loopback, private, link-local, metadata and other non-public destinations (including IPv6 and DNS rebinding). Enforce restrictions at the actual connection and browser subresource boundary, not only input validation.
-- Apply request budgets, timeouts, response size limits and concurrency limits; do not bypass access controls or anti-bot measures.
-- Treat all collected data as untrusted; no execution of embedded instructions. Isolate any browser runtime and deny access to host secrets.
-- Minimize and redact data before storage or logging; exclude raw sensitive responses from reports and telemetry. No external AI submission without explicit authorization.
-- CI uses synthetic fixtures, least-privilege permissions, no production credentials, and no privileged workflow execution of untrusted PR code. Pin third-party Actions to reviewed commit SHAs when introduced.
+## ネットワーク収集を有効にする前の設計要件
+- 明示的な許可と限定された対象範囲を必須とし、受動的・読み取り専用の収集を原則とする。MVPでは認証や予約操作を行わない。
+- URLと全リダイレクト先を検証し、HTTP(S)以外のスキームとURL内の認証情報を拒否する。ループバック、プライベート、リンクローカル、メタデータ等の非公開宛先への接続を防ぐ（IPv6とDNSリバインディングを含む）。入力検証だけでなく実際の接続先とブラウザのサブリソースにも制約を適用する。
+- リクエスト予算、タイムアウト、応答サイズ上限、並列数上限を設ける。アクセス制御やボット対策を回避しない。
+- 収集データはすべて信頼できないものとして扱い、埋め込まれた命令は実行しない。ブラウザ実行環境を隔離し、ホストのシークレットにアクセスさせない。
+- 保存・ログ出力前にデータを最小化し秘匿化する。機微な生の応答をレポート・テレメトリから除外する。明示的な許可なしに外部AIへ送信しない。
+- CIは架空データのみ、最小権限、本番認証情報なしで実行する。信頼できないPRのコードを特権付きワークフローで実行しない。第三者のActionsを導入する際はレビュー済みコミットSHAに固定する。
 
-These are requirements, not claims of implemented controls. No network collector is approved by this document.
+上記は設計要件であり、実装済みの対策を示すものではない。本書によってネットワーク収集が承認されることはない。
